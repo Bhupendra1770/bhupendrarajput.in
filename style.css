@@ -271,3 +271,9 @@ textarea{min-height:140px;resize:vertical}
 .glance{padding:28px 30px}
 .glance .eyebrow{margin-bottom:6px}
 .glance .fact{grid-template-columns:96px 1fr;font-size:14.5px}
+
+/* ── Contact form status ── */
+.form-status{font-size:14.5px;min-height:1.4em}
+.form-status[data-state="ok"]{color:var(--accent)}
+.form-status[data-state="err"]{color:#dc2626}
+button[disabled]{opacity:.6;cursor:wait;transform:none}

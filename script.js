@@ -43,16 +43,41 @@
   els.forEach(e => io.observe(e));
 })();
 
-// Contact form → opens the visitor's email client, nothing is stored
+// Contact form → delivered to the inbox via FormSubmit (formsubmit.co)
 (function () {
   const f = document.getElementById('contactForm');
   if (!f) return;
-  f.addEventListener('submit', e => {
+  const status = document.getElementById('formStatus');
+  const btn = f.querySelector('button[type="submit"]');
+  const say = (msg, ok) => { if (status) { status.textContent = msg; status.dataset.state = ok ? 'ok' : 'err'; } };
+
+  if (new URLSearchParams(location.search).get('sent') === '1') say('Thanks, your message has been sent. I will get back to you soon.', true);
+
+  f.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = new FormData(f);
-    const subject = d.get('subject') || 'Hello from bhupendrarajput.in';
-    const body = `${d.get('message')}\n\n— ${d.get('name')} (${d.get('email')})`;
-    location.href = `mailto:bhupendra360i@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const d = Object.fromEntries(new FormData(f));
+    if (d._honey) return; // bot
+    const payload = {
+      name: d.name, email: d.email, subject: d.subject || '(no subject)', message: d.message,
+      _subject: `Website: ${d.subject || 'New message'} from ${d.name}`,
+      _template: 'table', _captcha: 'false'
+    };
+    btn.disabled = true; say('Sending…', true);
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/bhupendra360i@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'Failed');
+      f.reset();
+      say('Thanks, your message has been sent. I will get back to you soon.', true);
+    } catch (err) {
+      say('Sorry, that did not go through. Please email me directly at bhupendra360i@gmail.com.', false);
+    } finally {
+      btn.disabled = false;
+    }
   });
 })();
 

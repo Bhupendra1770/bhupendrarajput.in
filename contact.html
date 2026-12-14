@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/style.css?v=5"/>
+<link rel="stylesheet" href="/style.css?v=6"/>
 
 </head>
 <body>
@@ -65,15 +65,19 @@
     </div>
     <div class="card reveal">
       <h3 style="margin-bottom:6px">Send a message</h3>
-      <p class="muted" style="font-size:15px;margin-bottom:20px">This opens your email app with the message filled in. Nothing is stored on this site.</p>
-      <form id="contactForm">
+      <p class="muted" style="font-size:15px;margin-bottom:20px">Your message comes straight to my inbox. I usually reply within a day.</p>
+      <form id="contactForm" action="https://formsubmit.co/bhupendra360i@gmail.com" method="POST">
+        <input type="hidden" name="_template" value="table"/>
+        <input type="hidden" name="_next" value="https://bhupendrarajput.in/contact.html?sent=1"/>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"/>
         <div class="grid-2" style="gap:14px">
           <label>Name<input name="name" required autocomplete="name"/></label>
           <label>Email<input name="email" type="email" required autocomplete="email"/></label>
         </div>
         <label>Subject<input name="subject"/></label>
         <label>Message<textarea name="message" required></textarea></label>
-        <div><button class="btn btn-primary" type="submit">Open in email app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div><button class="btn btn-primary" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -91,6 +95,6 @@
     </nav>
   </div>
 </footer>
-<script src="/script.js?v=5" defer></script>
+<script src="/script.js?v=6" defer></script>
 </body>
 </html>
