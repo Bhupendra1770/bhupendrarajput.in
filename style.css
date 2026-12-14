@@ -266,3 +266,8 @@ textarea{min-height:140px;resize:vertical}
   .btn:hover{transform:none}
 }
 .no-js .reveal{opacity:1;transform:none}
+
+/* ── Hero "at a glance" card ── */
+.glance{padding:28px 30px}
+.glance .eyebrow{margin-bottom:6px}
+.glance .fact{grid-template-columns:96px 1fr;font-size:14.5px}
