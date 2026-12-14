@@ -273,7 +273,18 @@ textarea{min-height:140px;resize:vertical}
 .glance .fact{grid-template-columns:96px 1fr;font-size:14.5px}
 
 /* ── Contact form status ── */
-.form-status{font-size:14.5px;min-height:1.4em}
-.form-status[data-state="ok"]{color:var(--accent)}
-.form-status[data-state="err"]{color:#dc2626}
-button[disabled]{opacity:.6;cursor:wait;transform:none}
+.form-status{font-size:14.5px}
+.form-status:empty{display:none}
+.form-status[data-state="err"]{color:#b91c1c;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);border-radius:10px;padding:12px 14px}
+.form-status[data-state="err"] a{text-decoration:underline}
+:root[data-theme="dark"] .form-status[data-state="err"]{color:#fca5a5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form-status[data-state="err"]{color:#fca5a5}}
+button[disabled]{opacity:.7;cursor:wait;transform:none}
+.sent-panel{text-align:center;padding:36px 12px 20px;display:grid;justify-items:center;gap:12px}
+.sent-panel h3{font-size:22px}
+.sent-panel p{color:var(--muted);max-width:380px}
+.sent-panel p b{color:var(--ink);font-weight:500}
+.sent-icon{width:60px;height:60px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:4px}
+.sent-icon svg{width:28px;height:28px}
+
+[hidden]{display:none!important}

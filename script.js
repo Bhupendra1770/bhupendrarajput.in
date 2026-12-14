@@ -49,9 +49,29 @@
   if (!f) return;
   const status = document.getElementById('formStatus');
   const btn = f.querySelector('button[type="submit"]');
-  const say = (msg, ok) => { if (status) { status.textContent = msg; status.dataset.state = ok ? 'ok' : 'err'; } };
+  const btnHTML = btn.innerHTML;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  if (new URLSearchParams(location.search).get('sent') === '1') say('Thanks, your message has been sent. I will get back to you soon.', true);
+  const showError = () => {
+    status.innerHTML = 'Sorry, your message didn’t go through. Please try again, or email me directly at <a href="mailto:bhupendra360i@gmail.com">bhupendra360i@gmail.com</a>.';
+    status.dataset.state = 'err';
+  };
+  const showSent = (name, email) => {
+    const panel = document.createElement('div');
+    panel.className = 'sent-panel';
+    panel.setAttribute('role', 'status');
+    panel.innerHTML =
+      '<div class="sent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      '<h3>Message sent</h3>' +
+      `<p>Thanks${name ? ', ' + esc(name) : ''}. Your message is in my inbox${email ? ' and I’ll reply to <b>' + esc(email) + '</b>' : ''}, usually within a day.</p>` +
+      '<button type="button" class="btn btn-ghost">Send another message</button>';
+    f.hidden = true;
+    f.after(panel);
+    panel.querySelector('button').addEventListener('click', () => { panel.remove(); f.hidden = false; f.reset(); f.querySelector('input[name="name"]').focus(); });
+  };
+
+  // Fallback (no-JS) post returns here with ?sent=1
+  if (new URLSearchParams(location.search).get('sent') === '1') showSent('', '');
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -62,7 +82,9 @@
       _subject: `Website: ${d.subject || 'New message'} from ${d.name}`,
       _template: 'table', _captcha: 'false'
     };
-    btn.disabled = true; say('Sending…', true);
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.textContent = ''; status.dataset.state = '';
     try {
       const r = await fetch('https://formsubmit.co/ajax/bhupendra360i@gmail.com', {
         method: 'POST',
@@ -71,12 +93,12 @@
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'Failed');
-      f.reset();
-      say('Thanks, your message has been sent. I will get back to you soon.', true);
+      showSent(d.name, d.email);
     } catch (err) {
-      say('Sorry, that did not go through. Please email me directly at bhupendra360i@gmail.com.', false);
+      showError();
     } finally {
       btn.disabled = false;
+      btn.innerHTML = btnHTML;
     }
   });
 })();
